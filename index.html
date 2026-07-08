@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamara & Oto — 29 August 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#ffffff;
+    --cream-2:#eef3ec;
+    --ink:#1f3326;
+    --ink-soft:#3f5c46;
+    --line:#7fa583;
+    --gold:#4f7a52;
+    --white:#ffffff;
+    --muted:#71816f;
+    --max:640px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Cormorant Garamond', serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  .page{
+    max-width:var(--max);
+    margin:0 auto;
+    position:relative;
+    overflow:hidden;
+    background:var(--cream);
+  }
+
+  /* ---------- shared ---------- */
+  .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    font-size:13px;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    text-align:center;
+    margin:0 0 10px;
+  }
+  .display{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    color:var(--ink);
+    text-align:center;
+    letter-spacing:0.02em;
+  }
+  .script{
+    font-family:'Parisienne', cursive;
+    color:var(--ink);
+    line-height:1;
+  }
+  .hairline{
+    width:64px;
+    height:1px;
+    background:var(--gold);
+    margin:18px auto;
+    opacity:0.7;
+  }
+
+  /* ---------- vine decoration ---------- */
+  .vine-top, .vine-bottom{
+    width:100%;
+    display:block;
+    color:var(--line);
+  }
+  .vine-top{ margin-top:22px; }
+  .vine-bottom{ margin-bottom:6px; transform:scaleY(-1); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:0 28px 40px;
+    text-align:center;
+    position:relative;
+  }
+  .hero .kicker{
+    margin-top:26px;
+    font-size:13px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .hero .names{
+    font-size:clamp(52px, 15vw, 72px);
+    margin:18px 0 2px;
+  }
+  .hero .amp{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:22px;
+    color:var(--ink-soft);
+    display:block;
+    margin:2px 0;
+  }
+  .hero .invite-line{
+    font-size:17px;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin:20px 0 6px;
+  }
+  .hero .date-line{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    letter-spacing:0.14em;
+    font-size:16px;
+    text-transform:uppercase;
+    margin:14px 0 0;
+  }
+  .hero .place-line{
+    font-size:15px;
+    color:var(--muted);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin:4px 0 0;
+  }
+
+  /* countdown */
+  .countdown{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:34px 0 6px;
+    flex-wrap:wrap;
+  }
+  .countdown .cell{
+    background:var(--white);
+    border:1px solid rgba(79,122,82,0.35);
+    border-radius:2px;
+    padding:14px 6px 10px;
+    width:72px;
+    text-align:center;
+    box-shadow:0 1px 0 rgba(31,51,38,0.06);
+  }
+  .countdown .num{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:26px;
+    color:var(--gold);
+    display:block;
+    line-height:1;
+  }
+  .countdown .unit{
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+    display:block;
+    margin-top:6px;
+  }
+
+  .scroll-cue{
+    margin-top:34px;
+    font-size:12px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* ---------- timeline section ---------- */
+  .section{
+    padding:56px 28px 60px;
+    text-align:center;
+  }
+  .section .title{
+    font-size:clamp(30px, 8vw, 38px);
+    margin:6px 0 8px;
+  }
+  .section .subtitle{
+    color:var(--muted);
+    font-size:16px;
+    font-style:italic;
+    margin:0 0 44px;
+  }
+
+  .timeline{
+    position:relative;
+    text-align:left;
+    padding-left:34px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:7px;
+    top:6px;
+    bottom:6px;
+    width:1px;
+    background:linear-gradient(to bottom, var(--gold), var(--line));
+    opacity:0.5;
+  }
+  .stop{
+    position:relative;
+    padding-bottom:44px;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .stop.visible{ opacity:1; transform:translateY(0); }
+  .stop:last-child{ padding-bottom:0; }
+  .stop::before{
+    content:"";
+    position:absolute;
+    left:-34px;
+    top:4px;
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:var(--cream);
+    border:2px solid var(--gold);
+  }
+  .stop .time{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.1em;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+  .stop .label{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:21px;
+    color:var(--ink);
+    margin:4px 0 4px;
+  }
+  .stop .place{
+    font-size:16px;
+    color:var(--ink-soft);
+    margin:0 0 10px;
+  }
+  .stop a.maplink{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    text-decoration:none;
+    border-bottom:1px solid var(--gold);
+    padding-bottom:3px;
+    transition:color 0.2s ease, border-color 0.2s ease;
+  }
+  .stop a.mapline:hover{ color:var(--ink); }
+  .stop a.mapline:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  /* ---------- footer ---------- */
+  .footer{
+    padding:50px 28px 60px;
+    text-align:center;
+    background:var(--cream-2);
+  }
+  .footer .monogram{
+    font-family:'Parisienne', cursive;
+    font-size:44px;
+    color:var(--gold);
+    margin:0 0 14px;
+  }
+  .footer .note{
+    font-size:17px;
+    font-style:italic;
+    color:var(--ink-soft);
+    max-width:360px;
+    margin:0 auto 16px;
+    line-height:1.5;
+  }
+  .footer .datestamp{
+    font-size:12px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="vine-top" viewBox="0 0 400 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M20,30 C80,5 140,5 200,20 C260,5 320,5 380,30" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="60" cy="16" r="2.5" fill="currentColor"/>
+      <circle cx="140" cy="10" r="2.5" fill="currentColor"/>
+      <circle cx="260" cy="10" r="2.5" fill="currentColor"/>
+      <circle cx="340" cy="16" r="2.5" fill="currentColor"/>
+    </svg>
+
+    <div class="kicker">Together with their families</div>
+
+    <h1 class="names">
+      <span class="script">Tamara</span>
+      <span class="amp">&amp;</span>
+      <span class="script">Oto</span>
+    </h1>
+
+    <p class="invite-line">request the pleasure of your company<br>as they exchange vows</p>
+
+    <div class="hairline"></div>
+
+    <p class="date-line">29 August 2026</p>
+    <p class="place-line">Surami, Georgia</p>
+
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div class="cell"><span class="num" id="cd-days">00</span><span class="unit">Days</span></div>
+      <div class="cell"><span class="num" id="cd-hours">00</span><span class="unit">Hours</span></div>
+      <div class="cell"><span class="num" id="cd-mins">00</span><span class="unit">Min</span></div>
+      <div class="cell"><span class="num" id="cd-secs">00</span><span class="unit">Sec</span></div>
+    </div>
+
+    <div class="scroll-cue">Scroll for the day's schedule</div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section">
+    <div class="eyebrow">Wedding Day</div>
+    <h2 class="display title">The Schedule</h2>
+    <p class="subtitle">Saturday, the twenty-ninth of August</p>
+
+    <div class="timeline">
+
+      <div class="stop">
+        <div class="time">11:00 AM</div>
+        <div class="label">Photo Session</div>
+        <div class="place">Gardenia Shevardnadze</div>
+        <a class="mapline" href="https://maps.app.goo.gl/aud76qhD41NRYuDQ9" target="_blank" rel="noopener noreferrer">View Location</a>
+      </div>
+
+      <div class="stop">
+        <div class="time">16:00</div>
+        <div class="label">Wedding Ceremony</div>
+        <div class="place">The Church</div>
+        <a class="mapline" href="https://maps.app.goo.gl/ALL2icuhUpVZXyRy5" target="_blank" rel="noopener noreferrer">View Location</a>
+      </div>
+
+      <div class="stop">
+        <div class="time">17:00</div>
+        <div class="label">Marriage Registration</div>
+        <div class="place">Hotel Surami</div>
+        <a class="mapline" href="https://maps.app.goo.gl/jDo2ZN4raqouZBDk6" target="_blank" rel="noopener noreferrer">View Location</a>
+      </div>
+
+      <div class="stop">
+        <div class="time">18:00</div>
+        <div class="label">Dinner &amp; Celebration</div>
+        <div class="place">Hotel Surami</div>
+        <a class="mapline" href="https://maps.app.goo.gl/jDo2ZN4raqouZBDk6" target="_blank" rel="noopener noreferrer">View Location</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <svg class="vine-bottom" viewBox="0 0 400 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="color:var(--line);">
+      <path d="M20,30 C80,5 140,5 200,20 C260,5 320,5 380,30" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="60" cy="16" r="2.5" fill="currentColor"/>
+      <circle cx="140" cy="10" r="2.5" fill="currentColor"/>
+      <circle cx="260" cy="10" r="2.5" fill="currentColor"/>
+      <circle cx="340" cy="16" r="2.5" fill="currentColor"/>
+    </svg>
+    <div class="monogram">T &amp; O</div>
+    <p class="note">We can't wait to celebrate this day with the people we love most.</p>
+    <div class="datestamp">29 · 08 · 2026</div>
+  </footer>
+
+</div>
+
+<script>
+  // Countdown to wedding day
+  const target = new Date("2026-08-29T00:00:00");
+  function updateCountdown(){
+    const now = new Date();
+    let diff = target - now;
+    if(diff < 0) diff = 0;
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const mins = Math.floor((diff / (1000*60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+    document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Scroll reveal for timeline stops
+  const stops = document.querySelectorAll('.stop');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.2});
+    stops.forEach(s=>io.observe(s));
+  } else {
+    stops.forEach(s=>s.classList.add('visible'));
+  }
+</script>
+
+</body>
+</html>
